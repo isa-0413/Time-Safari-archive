@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=no">
+  <title>FUTURE - 未来の生物</title>
+  
+  <!-- Google Fonts (タイトルのセリフ体とゴシック体) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+  
+  <!-- 外部CSSの読み込み -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Panzoom ライブラリ (Googleマップのようなピンチズーム・パン操作用) -->
+  <script src="https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js" defer></script>
+  <!-- 外部JSの読み込み -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- PC・タブレット閲覧時の両脇背景レイヤー -->
+  <div class="pc-backdrop" aria-hidden="true"></div>
+
+  <!-- SP画面全体のコンテナ (375px × 874px) -->
+  <div class="app-container">
+
+    <!-- 1. 画面上部固定ヘッダー（── FUTURE ── 未来の生物） -->
+    <header class="map-header">
+      <div class="brand-row">
+        <span class="brand-line"></span>
+        <span class="brand-title">FUTURE</span>
+        <span class="brand-line"></span>
+      </div>
+      <h1 class="page-title">未来の生物</h1>
+    </header>
+
+    <!-- 2. インタラクティブ・マップエリア（画面全体375×874で操作可能） -->
+    <main id="map-viewport" class="map-viewport">
+      <div id="panzoom-element" class="panzoom-container">
+        
+        <!-- 
+          Google Driveの共有マップ画像を直接参照して表示
+          ※ローカル画像に切り替える場合は src="images/map-bg_2.png" に変更してください
+        -->
+        <img 
+          src="images/map-bg.png"
+          alt="未来の生物 ワールドマップ" 
+          class="map-image"
+          onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://drive.google.com/uc?export=view&id=1olLYlHuRrlrqjCFKDl_1VBmeZrOuh2mf';}else{this.src='https://placehold.co/1024x1148/093545/ffffff?text=FUTURE+MAP';}"
+        >
+
+        <!-- 
+          3. マップ上の赤いサークル型ピン & タップ時に表示される画像ポップアップ
+          ※渓谷位置（top: 50.5%, left: 64.5%）に合わせて配置
+        -->
+        <div class="map-pin-wrapper panzoom-exclude" style="top: 50.5%; left: 64.5%;">
+          <!-- タップ時に26px上に表示される画像ボタン（304px × 84px） -->
+          <a 
+            href="../../animas/1414/timesafari-1414/index.html" 
+            class="pin-popup" 
+            aria-label="1414. テンテイペンギンの詳細へ移動"
+          >
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+
+          <!-- 赤いサークルボタン -->
+          <button 
+            type="button"
+            class="map-pin" 
+            aria-label="未来の生物スポットを表示"
+            aria-expanded="false"
+            data-spot-name="渓谷の未来生物エリア"
+          >
+            <!-- 外側のパルスアニメーションリング -->
+            <span class="pin-pulse-ring"></span>
+            <!-- Figmaデザインの赤い二重サークル表現 -->
+            <span class="pin-circle">
+              <span class="pin-inner-arc"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 2 -->
+        <div class="map-pin-wrapper panzoom-exclude" style="top: 22.0%; left: 32.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 3（top: 28.5%, left: 68.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 28.5%; left: 68.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 4（top: 35.0%, left: 20.5%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 35.0%; left: 20.5%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 5（top: 40.5%, left: 48.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 40.5%; left: 48.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 6（top: 44.0%, left: 82.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 44.0%; left: 82.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 7（top: 52.0%, left: 28.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 52.0%; left: 28.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 8（top: 58.5%, left: 45.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 58.5%; left: 45.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 9（top: 63.0%, left: 76.5%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 63.0%; left: 76.5%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 10（top: 68.5%, left: 22.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 68.5%; left: 22.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 11（top: 74.0%, left: 56.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 74.0%; left: 56.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 12（top: 80.5%, left: 36.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 80.5%; left: 36.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+        <!-- 追加スポット 13（top: 83.0%, left: 72.0%） -->
+         <div class="map-pin-wrapper panzoom-exclude" style="top: 83.0%; left: 72.0%;">
+          <a href="../../animas/1414/timesafari-1414/index.html" class="pin-popup panzoom-exclude" aria-label="スポット2の詳細へ移動">
+            <img src="images/btn-1414.svg" alt="1414. テンテイペンギン" width="304" height="84">
+          </a>
+          <button type="button" class="map-pin panzoom-exclude" aria-label="未来の生物スポット2を表示" aria-expanded="false" data-spot-name="スポット2">
+            <span class="pin-pulse-ring"></span>
+            <span class="pin-circle"><span class="pin-inner-arc"></span></span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- 4. 左下固定の戻るボタン（ターコイズブルーの丸ボタン） -->
+    <a href="../../index.html" id="btn-back" class="back-button" aria-label="前のページへ戻る">
+      <svg class="back-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.5 19L8.5 12L15.5 5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+  </div>
+
+</body>
+</html>

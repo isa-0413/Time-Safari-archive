@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog Layout - Exact Positioning</title>
+  <style>
+    /* リセットCSS */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1e1e24;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      min-width: 375px; /* 画面幅が375px未満になっても縮小させない */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      padding: 0;  /* 横方向の余白による圧迫を防止 */
+      overflow-x: auto; /* 375px未満の端末では横スクロールで閲覧可能にする */
+    }
+
+.pc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #26231e;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(0, 168, 181, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(200, 22, 29, 0.16) 0%, transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  pointer-events: none;
+} 
+
+    /* 
+     * 基準となる親コンテナ（アートボード / モバイル画面枠）
+     * position: relative を指定することで、子要素の absolute 配置の基準(0, 0)になります。
+     */
+    .canvas-container {
+      position: relative;
+      width: 375px;
+      min-width: 375px;  /* 縮小を完全に防止 */
+      max-width: 375px;  /* 拡大を完全に防止 */
+      flex-shrink: 0;    /* Flexbox内での自動縮小を無効化 */
+      height: 874px;     /* 高さを874pxに固定 */
+      
+      /* アップロードされた背景画像の設定 */
+      background-image: url('./images/bg-mobile.png');
+      background-size: 100% 100%; /* 375px × 874px にぴったり合わせる */
+      background-position: top center;
+      background-repeat: no-repeat;
+      
+      /* 画像が見つからない場合（プレビュー環境など）のフォールバック背景 */
+      background-color: #f4f5f7;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      overflow: hidden;  /* 874pxの枠外へのはみ出しを防止 */
+    }
+
+    /* 
+     * カタログSVGをまとめるラッパー
+     * ご指定の X(23px), Y(180px) に配置します。
+     */
+    .catalog-list {
+      position: absolute;
+      left: 23px;  /* X座標: 23px */
+      top: 180px;  /* Y座標: 180px */
+      
+      /* 縦に並べて 40px の間隔を空ける設定 */
+      display: flex;
+      flex-direction: column;
+      gap: 40px;   /* 各アイテム間の間隔: 40px */
+      
+      /* 右端も23pxの余白を持たせる場合の幅指定（必要に応じて調整・削除可） */
+      width: calc(100% - 46px); 
+    }
+
+    /* 各SVGアイテムのスタイル */
+    .catalog-item {
+      display: block;
+      width: 100%;       /* 親コンテナの幅に合わせる（原寸大にする場合は auto に変更） */
+      height: auto;      /* アスペクト比を維持 */
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    /* ホバー時のちょっとしたインタラクション（不要であれば削除してください） */
+    .catalog-item:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+    }
+
+    /* -----------------------------------------------------------
+     * 以下はプレビュー確認用の補助スタイル（本番環境では削除可能です）
+     * ----------------------------------------------------------- */
+    .guide-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      font-size: 11px;
+      color: #ef4444;
+      font-family: monospace;
+    }
+    .guide-x {
+      position: absolute;
+      top: 180px;
+      left: 0;
+      width: 23px;
+      height: 1px;
+      background: #ef4444;
+    }
+    .guide-x::after {
+      content: "X:23px";
+      position: absolute;
+      top: -16px;
+      left: 2px;
+      white-space: nowrap;
+      background: rgba(255,255,255,0.85);
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .guide-y {
+      position: absolute;
+      top: 0;
+      left: 23px;
+      width: 1px;
+      height: 180px;
+      background: #ef4444;
+    }
+    .guide-y::after {
+      content: "Y:180px";
+      position: absolute;
+      top: 85px;
+      left: 4px;
+      white-space: nowrap;
+      background: rgba(255,255,255,0.85);
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PC・タブレット閲覧時の両脇背景レイヤー -->
+  <div class="pc-backdrop" aria-hidden="true"></div>
+
+  <!-- 基準となる親コンテナ -->
+  <div class="canvas-container">
+
+    <!-- 
+      X(23px), Y(180px) の位置から開始し、
+      40px 間隔で 3つのSVG を配置するコンテナ 
+    -->
+    <div class="catalog-list">
+      <!-- 1つ目: catalog-01.svg -->
+      <a href="maps/map-anstory/index.html">
+        <img 
+        src="./images/catalog-01.svg" 
+        alt="Catalog 01" 
+        class="catalog-item"
+        onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22329%22 height=%22160%22 viewBox=%220 0 329 160%22><rect width=%22329%22 height=%22160%22 rx=%2212%22 fill=%22%233b82f6%22/><text x=%2250%%22 y=%2245%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22bold%22>catalog-01.svg</text><text x=%2250%%22 y=%2262%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23dbeafe%22 font-family=%22monospace%22 font-size=%2212%22>Start: X=23px, Y=180px</text></svg>'"
+        >
+      </a>
+
+      <!-- 2つ目: catalog-02.svg (上から40pxの間隔) -->
+      <a href="maps/map-2027/index.html">
+        <img 
+          src="./images/catalog-02.svg" 
+          alt="Catalog 02" 
+          class="catalog-item"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22329%22 height=%22160%22 viewBox=%220 0 329 160%22><rect width=%22329%22 height=%22160%22 rx=%2212%22 fill=%22%2310b981%22/><text x=%2250%%22 y=%2245%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22bold%22>catalog-02.svg</text><text x=%2250%%22 y=%2262%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23d1fae5%22 font-family=%22monospace%22 font-size=%2212%22>Gap: 40px below catalog-01</text></svg>'"
+        >
+      </a>
+
+      <!-- 3つ目: catalog-03.svg (さらに上から40pxの間隔) -->
+      <a href="maps/map-future/index.html">
+        <img 
+          src="./images/catalog-03.svg" 
+          alt="Catalog 03" 
+          class="catalog-item"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22329%22 height=%22160%22 viewBox=%220 0 329 160%22><rect width=%22329%22 height=%22160%22 rx=%2212%22 fill=%22%238b5cf6%22/><text x=%2250%%22 y=%2245%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22bold%22>catalog-03.svg</text><text x=%2250%%22 y=%2262%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ede9fe%22 font-family=%22monospace%22 font-size=%2212%22>Gap: 40px below catalog-02</text></svg>'"
+        >
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

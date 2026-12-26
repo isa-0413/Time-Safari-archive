@@ -1,0 +1,894 @@
+@charset "UTF-8";
+
+:root {
+  --bg-cream: #f6f4ec;
+  --paper-beige: #ebe4d5;
+  --red-main: #c8161d;
+  --red-dark: #a31016;
+  --cyan-main: #00a8b5;
+  --cyan-dark: #006d77;
+  --text-dark: #222222;
+  --text-white: #ffffff;
+  --font-ja: "Noto Sans JP", sans-serif;
+  --font-en: "Oswald", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* background-color: #24211c; */
+  color: var(--text-dark);
+  font-family: var(--font-ja);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body {
+  background-color: #C6220E;
+  background-image: url("../images/background-image.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-attachment: fixed;
+  background-size: auto;
+  background-attachment: fixed; /* / ← これで背景画像を画面に完全に固定 / */
+}
+
+/* 両脇の背景設定 */
+/* .pc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #26231e;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(0, 168, 181, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(200, 22, 29, 0.16) 0%, transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  pointer-events: none;
+} */
+
+.pc-backdrop::after {
+  content: "TIMESAFARI ARCHIVE // FILE No.0110";
+  position: fixed;
+  bottom: 20px;
+  right: 28px;
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: rgba(246, 244, 236, 0.28);
+}
+
+/* サイト全体のステージ枠（最小375px / 最大1240px・中央配置） */
+.site-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 375px;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* SPサイト本体（中央に375pxで固定表示） */
+.sp-container {
+  width: 100%;
+  min-width: 375px;
+  max-width: 375px;
+  background-color: var(--bg-cream);
+  overflow-x: hidden;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 480px) {
+  .pc-backdrop::after {
+    display: none;
+  }
+}
+
+/* Common Section Headings */
+.section-heading {
+  text-align: center;
+  margin-bottom: 10px;
+  gap: 10px;
+  color: #3D1B00;
+}
+
+.section-en {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Kefa III", "Kefa", Georgia, serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.section-en::before,
+.section-en::after {
+  content: "";
+  display: inline-block;
+  width: 71px;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.section-ja {
+  font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.section-heading--white {
+  color: var(--text-white);
+  position: relative;
+  z-index: 2;
+}
+
+.section-heading--cyan {
+  color: var(--cyan-main);
+}
+
+/* ターゲット（照準）装飾 */
+.target-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  position: relative;
+  pointer-events: none;
+}
+
+.target-mark::before,
+.target-mark::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+}
+
+.target-mark::before {
+  top: 50%;
+  left: -8px;
+  right: -8px;
+  height: 3px;
+  transform: translateY(-50%);
+}
+
+.target-mark::after {
+  left: 50%;
+  top: -8px;
+  bottom: -8px;
+  width: 3px;
+  transform: translateX(-50%);
+}
+
+.target-mark--red {
+  color: var(--red-main);
+  border: 4px solid var(--red-main);
+}
+
+.target-mark--cyan {
+  color: var(--cyan-main);
+  border: 4px solid var(--cyan-main);
+}
+
+/* 1. HERO / DISCOVERY */
+.hero {
+    position: relative;
+    width: 375px;
+    height: 894px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+.hero-top-visual {
+  width: 375px;
+  height: 894px;
+  margin: 0;
+  line-height: 0;
+}
+
+.hero-top-visual img {
+  width: 375px;
+  height: 894px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-bg-texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(130, 115, 95, 0.14) 1px, transparent 0);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+
+.hero-title {
+  width: 236px;
+  margin: 0;
+  line-height: 0;
+}
+
+.hero-title-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+ }
+.polaroid-photo {
+  width: 356px;
+  margin: -116px auto 0;
+  line-height: 0;
+}
+
+.polaroid-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+ }
+
+.quiz-badge {
+      position: fixed; /* 画面に固定する設定に変更 */
+      z-index: 100;    /* 背景画像より常に手前に表示する設定を追加 */
+      
+      /* 375px枠の左端（50% - 187.5px）から 256px の位置 */
+      left: calc(50% - 187.5px + 256px);
+      /* top: 522px; */
+      width: 96px;
+      height: 96px;
+      bottom: 24px;
+
+      /* ボタンの見た目（お好みに合わせて色や丸みを調整してください） */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+      font-weight: bold;
+      font-size: 20px;
+      text-align: center;
+      line-height: 1.2;
+      
+      /* 例：丸みのある正方形ボタン（完全な円にしたい場合は 50% に変更） */
+      border-radius: 50%; 
+      background: linear-gradient(135deg, #00C0C0 0%, #00C0C0 100%);
+      box-shadow: 0 0 20px rgba(0, 192, 192, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      
+      transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent; /* スマホタップ時の青い枠を消す */
+
+    /* タップ・ホバー時の動き */
+    .external-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 192, 192, 0.65);
+    }
+    .external-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ボタン内のアイコン用（不要なら削除OK） */
+    .btn-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+}
+
+.quiz-badge a{
+  display: inline-block;
+  color: #FFFDF2;
+  text-decoration: none;
+}
+
+.quiz-badge:active {
+  transform: scale(0.94);
+}
+
+/* 2. FEATURE / 生き物について */
+.feature-section {
+  position: relative;
+  width: 375px;
+  height: 447px;
+  margin-top: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.feature-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 447px;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.feature-card {
+  position: relative;
+  z-index: 2;
+  width: 330px;
+  margin: 0 auto;
+  background-color: transparent;
+  padding: 0 12px;
+}
+
+.feature-text {
+  font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: #3D1B00;
+}
+
+/* 3. ECOSYSTEM / 生態系 */
+.ecosystem-section {
+  position: relative;
+  width: 375px;
+  min-height: 638px;
+  margin-top: 80px;
+  padding: 68px 22.5px 44px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 画像がカード群を下に押し出さないよう、最背面に絶対固定 */
+  .ecosystem-section > img,
+  .ecosystem-bg-img {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 375px;
+    height: 638px;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ecosystem-section .section-ja {
+    margin-bottom: 0;
+  }
+
+.accordion-group {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* ← 画像の縦横中央に配置 */
+  width: 330px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 10; /* ← 画像（z-index: 1）より上のレイヤーに配置 */
+  pointer-events: auto; /* ← クリックを確実に受け取る */
+}
+
+/* ↓ ボタンと開閉のスタイルを追加 */
+.accordion-trigger {
+  position: relative;
+  z-index: 11;
+  cursor: pointer;
+}
+
+.accordion-content {
+  display: none;
+}
+
+.accordion-item.is-open .accordion-content {
+  display: block;
+}
+
+.accordion-item {
+  background-color: rgba(255, 253, 242, 0.96);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+.eco-card-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 14px 16px;
+  font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #3D1B00;
+  text-align: center;
+  cursor: pointer;
+}
+
+.eco-card-body {
+  padding: 20px 32px 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.basic-info-list {
+  list-style: none;
+  color: #3D1B00;
+}
+
+.eco-detail-text {
+  font-size: 14px;
+  color: #3D1B00;
+}
+
+/* 4. HISTORY / 進化の歴史 */
+.history-section {
+  padding: 40px 0px 36px;
+  text-align: center;
+}
+
+/* .era-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.era-arrows {
+  color: var(--cyan-main);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.era-pill {
+  background-color: var(--cyan-dark);
+  color: var(--text-white);
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 42px;
+  border-radius: 999px;
+}
+
+.history-slider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.slider-arrow {
+  background: none;
+  border: none;
+  color: var(--red-main);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  transition: transform 0.15s ease;
+}
+
+.slider-arrow:active {
+  transform: scale(0.9);
+}
+
+.history-card-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.history-card {
+  position: relative;
+  width: 186px;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.history-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.ts-stamp {
+  position: absolute;
+  left: -24px;
+  bottom: -14px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 3px solid var(--red-main);
+  color: var(--red-main);
+  background-color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-en);
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-14deg);
+  box-shadow: 0 2px 8px rgba(200, 22, 29, 0.25);
+} */
+
+.detail-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 44px;
+  margin-top: 0; /* ← 親のheightに含まれているため0にする */
+  background-color: var(--cyan-main);
+  color: var(--text-white);
+  border: none;
+  border-radius: 24px;
+  padding: 0;
+  font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 168, 181, 0.3);
+  margin-top: 20px;
+}
+
+/* スライドショー全体の枠 (W:375px x H:395px) */
+.slider-container {
+  position: relative;
+  width: 375px;
+  height: 424px; /* ← 395px + 10px + 9px + 10px */
+  margin: 0 auto; /* / ← 中央配置を確実に / */
+  overflow: hidden; /* ← ここで横にはみ出るスライドだけ隠す */
+  touch-action: pan-y; /* 縦スクロールを妨げないスワイプ設定 */
+}
+
+/* 画像を横並びにするレール */
+.slider-track {
+  display: flex;
+  height: 395px; /* ← 画像の高さを固定 */
+  transition: transform 0.6s ease-in-out;
+}
+
+/* 各画像の設定 (W:375px x H:395px) */
+.slide {
+  width: 375px;
+  height: 395px;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+}
+
+/* 左右のボタン */
+.prev-btn,
+.next-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent; /* 背景を透明にする */
+  border: none;
+  padding: 8px;                  /* スマホでタップしやすいように余白を確保 */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s;     /* ホバー時の透過アニメーション */
+  z-index: 2;
+}
+
+/* ボタン内の画像のサイズ調整 */
+.prev-btn img,
+.next-btn img {
+  width: 24px;   /* お好みのサイズに変更してください */
+  height: auto;
+  display: block;
+}
+
+/* マウスを乗せたとき・押したとき少し薄くする */
+.prev-btn:hover,
+.next-btn:hover {
+  opacity: 0.7;
+}
+
+.prev-btn {
+  left: 6px;
+}
+
+.next-btn {
+  right: 6px;
+}
+
+/* 下部のインジケーター（ドット） */
+.dots {
+  position: absolute;
+  top: 405px; /* ← 画像(395px) + 間隔(10px) */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+  margin-top: 4px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.25s;
+}
+
+.dot.active {
+  background-color: #00C0C0;
+  transform: scale(1.2);
+}
+
+/* 5. RECORD / 調査員記録 */
+.record-section {
+  padding: 16px 0 0; /* 下の padding を 0 にして 100px より広がるのを防止 */
+}
+
+  .record-folder {
+    position: relative;
+    width: 375px;
+    height: 475px;
+    margin: 0 auto 100px;
+    padding: 28px 20px 30px 48px;
+    overflow: hidden;
+  }
+
+  .record-folder-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 375px;
+    height: 475px;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .record-paper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 6px 4px;
+  }
+
+.record-red-sheet {
+  width: 279px;
+  height: 287px;
+  margin: 38px auto 0;
+  line-height: 0;
+  cursor: pointer; /*　← タップできることを示すカーソルを追加 */ 
+}
+
+.record-red-sheet img {
+  width: 279px;
+  height: 287px;
+  object-fit: cover;
+  display: block;
+}
+
+.record-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.record-sheet-title {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.record-sheet-no {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+.record-meta-list,
+.record-spec-list {
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.record-meta-row,
+.record-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.record-meta-row dt,
+.record-spec-row dt {
+  opacity: 0.85;
+}
+
+.record-meta-row dd,
+.record-spec-row dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.record-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  margin: 10px 0;
+}
+
+.spec-num {
+  display: inline-block;
+  width: 18px;
+  font-family: var(--font-en);
+}
+
+/* 6. FOOTER / 生物一覧・バーコード */
+.footer {
+  padding-top: 12px;
+  text-align: center;
+}
+
+.site-footer {
+  padding: 0;
+  text-align: center;
+  overflow: visible; /* ← clip から visible に変更 */
+}
+
+.footer-catalog-link {
+  display: block;
+  width: 304px;
+  height: 84px;
+  margin: 0 auto 112px; /* ← 112px に変更 */
+  line-height: 0;
+}
+
+.footer-catalog-img {
+  width: 304px;
+  height: 84px;
+  object-fit: contain;
+  display: block;
+}
+
+.list-cta-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 270px;
+  height: 44px;
+  margin: 0 auto 30px;
+  background-color: var(--red-main);
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 10px rgba(200, 22, 29, 0.3);
+}
+
+.cta-triangle {
+  position: absolute;
+  right: 16px;
+  font-size: 14px;
+}
+
+/* 画像を収める外枠：幅330px × 高さ52pxで中央配置 */
+.barcode-block {
+  width: 330px;
+  height: 52px;
+  margin: 112px auto 20px;
+  line-height: 0; /* 画像の下にできるわずかな隙間を消す */
+}
+
+/* 画像本体（0110-barcode.svg）：縦横比を崩さずにフィット */
+.barcode-img {
+  width: 330px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+.barcode-code {
+  margin-top: 6px;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--red-main);
+}
+
+/* 画像を収める外枠：幅375px × 高さ231pxで中央配置 */
+.footer-red-band {
+position: relative;
+width: 375px;
+height: 140px;
+margin: 0 auto;
+overflow: hidden;
+line-height: 0;
+transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-red-band-img {
+position: absolute;
+top: 0;
+left: 0;
+width: 375px;
+height: 231px;
+object-fit: cover;
+display: block;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 335px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cyan-dark);
+  margin-bottom: 10px;
+}
+
+.modal-body {
+  font-size: 13px;
+  line-height: 1.75;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.modal-close-btn {
+  background-color: var(--red-main);
+  color: var(--text-white);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}

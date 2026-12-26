@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Design Site</title>
+  
+  <!-- 
+    ================================================================
+    【ファイル構成（フォルダ分けする場合の目安）】
+    project-folder/
+    ├── index.html          (HTML構造)
+    ├── css/
+    │   └── style.css       (下記の <style> 内のコード)
+    ├── js/
+    │   └── main.js         (下記の <script> 内のコード)
+    └── images/
+        └── bg-mobile.png   (Figmaから書き出したスマホ用背景画像)
+    ================================================================
+  -->
+
+  <style>
+    /* ================================================================
+       css/style.css に切り出す部分
+       ================================================================ */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #121212; /* PCで見た時の左右の余白の色 */
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+
+    body {
+      background-color: #C6220E;
+      background-image: url("../quiz/images/background-image.png");
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-attachment: fixed;
+      background-size: auto;
+      background-attachment: fixed; /* / ← これで背景画像を画面に完全に固定 / */
+    }
+
+    /* スマホ専用コンテナ（PCで閲覧してもスマホ比率を保って中央表示） */
+    .mobile-wrapper {
+      position: relative;
+      width: 375px;
+      min-width: 375px;
+      max-width: 375px;
+      background-color: #000000;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    /* Figmaから書き出したスマホ用背景画像 */
+    .main-visual {
+      width: 375px;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ----------------------------------------------------------------
+       CSSで作る外部リンクボタン
+       【Figmaの基準サイズ】
+       フレーム全体の幅 (Frame W) = 375px
+       フレーム全体の高さ (Frame H) = 1000px
+       
+       【ご指定のボタン数値】
+       X = 256px / Y = 522px / W = 96px / H = 96px
+       CSSの calc() を使うことで、画面幅が変わっても比率を保って自動追従します！
+       ---------------------------------------------------------------- */
+    .external-btn {
+      position: fixed; /* 画面に固定する設定に変更 */
+      z-index: 100;    /* 背景画像より常に手前に表示する設定を追加 */
+      
+      /* 375px枠の左端（50% - 187.5px）から 256px の位置 */
+      left: calc(50% - 187.5px + 256px);
+      /* top: 522px; */
+      width: 96px;
+      height: 96px;
+      bottom: 24px;
+
+      /* ボタンの見た目（お好みに合わせて色や丸みを調整してください） */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.2;
+      
+      /* 例：丸みのある正方形ボタン（完全な円にしたい場合は 50% に変更） */
+      border-radius: 50%; 
+      background: linear-gradient(135deg, #00C0C0 0%, #00C0C0 100%);
+      box-shadow: 0 0 20px rgba(0, 192, 192, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      
+      transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent; /* スマホタップ時の青い枠を消す */
+    }
+
+    /* タップ・ホバー時の動き */
+    .external-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 192, 192, 0.65);
+    }
+    .external-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ボタン内のアイコン用（不要なら削除OK） */
+    .btn-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- スマホ1カラム全体の枠組み -->
+  <main class="mobile-wrapper" id="mobileWrapper">
+    
+    <!-- 
+      Figmaから書き出した背景画像
+      ※サンプルとして「375×1000」のダミーSVG画像を入れています。
+      実際には src="images/bg-mobile.png" に書き換えてください。
+    -->
+    <img 
+      src="images/bg-mobile.png" 
+      alt="メインビジュアル" 
+      class="main-visual"
+    >
+
+    <!-- ご指定の位置 (X:256, Y:522, W:96, H:96) に配置される外部リンクボタン -->
+    <a 
+      href="../timesafari-0110/index.html"  
+      rel="noopener noreferrer" 
+      class="external-btn" 
+      id="externalLinkBtn"
+    >
+      <span class="btn-icon">↗</span>
+      <span>BACK</span>
+    </a>
+
+  </main>
+
+  <script>
+    /* ================================================================
+       js/main.js に切り出す部分
+       ================================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      const linkBtn = document.getElementById('externalLinkBtn');
+
+      if (linkBtn) {
+        // タップ・クリック時の処理
+        linkBtn.addEventListener('click', (e) => {
+          console.log('外部サイトへ移動します:', linkBtn.href);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+/* =========================================
+ベース設定・リセット（SP専用幅 375px × 874px 固定）
+========================================= */
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html, body {
+width: 100%;
+min-height: 100dvh;
+overflow-x: hidden;
+background-color: #020b12;
+font-family: 'Noto Sans JP', sans-serif;
+overscroll-behavior: none;
+-webkit-tap-highlight-color: transparent;
+display: flex;
+justify-content: center;
+}
+
+/* SP専用フレーム（375px × 874px 固定） */
+.app-container {
+position: relative;
+width: 375px;
+max-width: 100%;
+height: 100vh;
+overflow: hidden;
+background-color: #093545;
+box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+}
+
+.pc-backdrop {
+position: fixed;
+inset: 0;
+z-index: 0;
+background-color: #26231e;
+background-image:
+radial-gradient(circle at 18% 25%, rgba(0, 168, 181, 0.16) 0%, transparent 45%),
+radial-gradient(circle at 82% 75%, rgba(200, 22, 29, 0.16) 0%, transparent 45%),
+linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+pointer-events: none;
+}
+
+/* =========================================
+
+画面上部ヘッダー（── FUTURE ── 古代の生物）
+========================================= */
+.map-header {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+padding-top: 28px;
+padding-bottom: 24px;
+z-index: 20;
+pointer-events: none;
+background: linear-gradient(180deg, rgba(4, 24, 34, 0.55) 0%, rgba(4, 24, 34, 0) 100%);
+text-align: center;
+color: #ffffff;
+}
+
+.brand-row {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+padding: 0 24px;
+margin-bottom: 6px;
+}
+
+.brand-line {
+flex: 1;
+height: 2px;
+background-color: rgba(255, 255, 255, 0.9);
+box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.brand-title {
+font-family: "Kefa III", "Kefa", Georgia, serif;
+font-size: 24px;
+font-weight: 800;
+letter-spacing: 0.08em;
+line-height: 1;
+text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.page-title {
+font-family: "Inter", "Zen Kaku Gothic New", sans-serif;
+font-size: 24px;
+font-weight: 900;
+letter-spacing: 0.06em;
+line-height: 1.3;
+text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+2. マップ表示ビューポート & Panzoomコンテナ（画面全体375×874をカバー）
+========================================= */
+.map-viewport {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 1;
+overflow: hidden;
+touch-action: none;
+user-select: none;
+-webkit-user-select: none;
+}
+
+.panzoom-container {
+position: absolute;
+top: 0;
+left: 0;
+display: block;
+transform-origin: 0 0;
+}
+
+.map-image {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+pointer-events: none;
+user-select: none;
+-webkit-user-drag: none;
+}
+
+/* =========================================
+3. マップ上の赤いサークル型ピン & ポップアップ画像
+========================================= */
+.map-pin-wrapper {
+position: absolute;
+width: 48px;
+height: 48px;
+transform: translate(-50%, -50%) scale(var(--inv-scale, 1));
+transform-origin: center center;
+z-index: 10;
+}
+
+.map-pin-wrapper.is-open {
+z-index: 30;
+}
+
+/* タップ時に26px上に表示される画像ボタン */
+.pin-popup {
+position: absolute;
+bottom: calc(100% + 26px);
+left: 50%;
+width: 304px;
+height: 84px;
+display: block;
+transform: translate(-50%, 8px) scale(0.95);
+transform-origin: center bottom;
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+}
+
+.pin-popup img {
+display: block;
+width: 304px;
+height: 84px;
+object-fit: contain;
+}
+
+.map-pin-wrapper.is-open .pin-popup {
+opacity: 1;
+visibility: visible;
+pointer-events: auto;
+transform: translate(-50%, 0) scale(1);
+}
+
+.map-pin {
+position: relative;
+width: 100%;
+height: 100%;
+border: none;
+background: transparent;
+padding: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+
+.pin-circle {
+position: relative;
+width: 42px;
+height: 42px;
+border-radius: 50%;
+border: 2.5px solid #d92626;
+box-shadow:
+0 0 0 1px rgba(120, 10, 10, 0.6),
+inset 0 0 6px rgba(217, 38, 38, 0.45);
+background: radial-gradient(circle, rgba(255, 60, 60, 0.08) 0%, rgba(217, 38, 38, 0.22) 100%);
+transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pin-inner-arc {
+position: absolute;
+inset: 3px;
+border-radius: 50%;
+border: 1.5px solid transparent;
+border-bottom-color: rgba(255, 255, 255, 0.85);
+border-right-color: rgba(255, 255, 255, 0.45);
+transform: rotate(-15deg);
+}
+
+.pin-pulse-ring {
+position: absolute;
+width: 42px;
+height: 42px;
+border-radius: 50%;
+border: 2px solid #ef4444;
+animation: radar-pulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+pointer-events: none;
+}
+
+@keyframes radar-pulse {
+0% {
+transform: scale(0.95);
+opacity: 0.85;
+}
+100% {
+transform: scale(1.65);
+opacity: 0;
+}
+}
+
+.map-pin:active .pin-circle {
+transform: scale(0.9);
+background-color: rgba(217, 38, 38, 0.35);
+}
+
+/* =========================================
+4. 左下固定の戻るボタン（ターコイズブルー）
+========================================= */
+.back-button {
+position: absolute;
+bottom: 245px;
+left: 24px;
+width: 78px;
+height: 78px;
+border-radius: 50%;
+bottom: 24px;
+background-color: #00b8c4;
+color: #ffffff;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 25;
+text-decoration: none;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.back-button:active {
+transform: scale(0.92);
+background-color: #009da8;
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.back-icon {
+width: 34px;
+height: 34px;
+margin-right: 3px;
+}

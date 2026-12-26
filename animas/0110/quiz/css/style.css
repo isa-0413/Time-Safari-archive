@@ -1,0 +1,89 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #121212; /* PCで見た時の左右の余白の色 */
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+
+    /* スマホ専用コンテナ（PCで閲覧してもスマホ比率を保って中央表示） */
+    .mobile-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 430px; /* スマホの最大表示幅（iPhone Pro Max相当） */
+      background-color: #000000;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    /* Figmaから書き出したスマホ用背景画像 */
+    .main-visual {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ----------------------------------------------------------------
+       CSSで作る外部リンクボタン
+       【Figmaの基準サイズ】
+       フレーム全体の幅 (Frame W) = 375px
+       フレーム全体の高さ (Frame H) = 1000px
+       
+       【ご指定のボタン数値】
+       X = 256px / Y = 522px / W = 96px / H = 96px
+       CSSの calc() を使うことで、画面幅が変わっても比率を保って自動追従します！
+       ---------------------------------------------------------------- */
+    .external-btn {
+      position: absolute;
+      
+      /* 位置とサイズをFigmaのpxから自動計算（基準幅 375px × 高さ 1000px） */
+      left: calc(256 / 375 * 100%);
+      top: calc(522 / 1000 * 100%);
+      width: calc(96 / 375 * 100%);
+      aspect-ratio: 1 / 1; /* 96×96の正方形を常に維持 */
+
+      /* ボタンの見た目（お好みに合わせて色や丸みを調整してください） */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.2;
+      
+      /* 例：丸みのある正方形ボタン（完全な円にしたい場合は 50% に変更） */
+      border-radius: 50%; 
+      background: linear-gradient(135deg, #00C0C0 0%, #00C0C0 100%);
+      box-shadow: 0 0 20px rgba(0, 192, 192, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      
+      transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent; /* スマホタップ時の青い枠を消す */
+    }
+
+    /* タップ・ホバー時の動き */
+    .external-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 192, 192, 0.65);
+    }
+    .external-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ボタン内のアイコン用（不要なら削除OK） */
+    .btn-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
